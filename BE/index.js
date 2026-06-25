@@ -2,7 +2,13 @@ import { Server } from "socket.io";
 import { createReadStream, watch } from "fs";
 import { createInterface } from "readline";
 
-const io = new Server(3002)
+const io = new Server(3002, {
+  cors: {
+    origin: "*", // Allow all origins for POC (restrict in production)
+    methods: ["GET", "POST"]
+  }
+});
+
 console.log("PID:", process.pid)
 const FILE = "./tail.txt";
 const DEFAULT_LINES = 10;
